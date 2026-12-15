@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Needham–Schroeder — protokol laboratoriyasi</title>
+<meta name="description" content="Needham–Schroeder protokollari: simmetrik (KDC) va ochiq kalitli variant, Denning–Sacco replay va Lowe hujumlari, himoyalar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a4472a'/%3E%3Cpath d='M8 23V9l16 14V9' fill='none' stroke='white' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../protokol/lab.css">
+<style>
+:root{--bg:#f3ede8;--panel:#fffcfa;--panel2:#f2e8e1;--ink:#24160f;--muted:#7a6559;--line:#e5d5ca;--acc:#a4472a;--acc2:#7a2f17;--code:#1d1411;--codeacc:#ffab7a}
+body{background:radial-gradient(800px 420px at 0 -10%,#e0956a33,transparent),radial-gradient(800px 420px at 100% 110%,#a4472a1f,transparent),var(--bg)}
+.scen button:nth-child(4){margin-left:14px}
+</style>
+</head>
+<body>
+<div id="lab"></div>
+<script type="module">
+import { startLab } from '../protokol/lab.js';
+import { compute, randomSeed } from './model.js';
+startLab({
+  title: 'Needham–Schroeder',
+  subtitle: 'R. Needham va M. Schroeder (1978) · KDC va ochiq kalitli variantlar · replay va Lowe hujumlari',
+  icon: '<svg viewBox="0 0 48 48"><path d="M10 36V12l28 24V12" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="12" r="3.4" fill="currentColor"/><circle cx="38" cy="36" r="3.4" fill="currentColor"/></svg>',
+  pyFile: 'needham_schroeder.py',
+  scenarios: [
+    { id: 'sym-normal', label: 'Simmetrik: protokol', hint: '5 xabarli NS protokoli, Server (KDC) bilan' },
+    { id: 'sym-attack', label: 'Replay hujumi', hint: 'Denning–Sacco: eski bilet + oshkor K_AB' },
+    { id: 'sym-fix', label: 'Himoya: vaqt tamg‘asi', hint: 'Biletga T qo‘shiladi, eskisi rad etiladi' },
+    { id: 'pk-normal', label: 'Ochiq kalitli: protokol', hint: '3 xabarli NSPK, RSA bilan' },
+    { id: 'pk-attack', label: 'Lowe hujumi', hint: 'Mallory Alice nomidan Bob bilan seans o‘rnatadi' },
+    { id: 'pk-fix', label: 'Himoya: NSL', hint: '2-xabarga B ismi qo‘shiladi' }
+  ],
+  params: [
+    { id: 'seed', label: 'Seed (tasodif manbai)', def: '11', w: 120, rand: () => randomSeed() }
+  ],
+  compute
+});
+</script>
+</body>
+</html>

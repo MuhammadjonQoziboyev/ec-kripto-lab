@@ -57,6 +57,26 @@ const PAGES = {
     title: 'Kuznechik', href: 'kuznechik/', full: 'GOST R 34.12-2015 blokli shifri',
     desc: 'S-box, L-almashtirish va 10 raundli rus standart blokli shifri.',
     icon: '<svg viewBox="0 0 48 48"><path d="M10 10h6v12l12-12h9L23 24l14 14h-9L16 26v12h-6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'
+  },
+  dhpy: {
+    title: 'Diffie–Hellman', href: 'diffie-hellman/', full: 'Diffie–Hellman kalit almashish (Python)',
+    desc: 'p = 23, g = 5 va 2048 bitli guruh, Python kodi bilan qadamma-qadam, Eve va Mallory hujumlari.',
+    icon: '<svg viewBox="0 0 48 48"><circle cx="10" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="38" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 19h16M28 15l4 4-4 4M32 29H16M20 25l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M19 40l-3-3 3-3M29 34l3 3-3 3M25 33l-2 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
+  },
+  mti: {
+    title: 'MTI/A0', href: 'mti-a0/', full: 'MTI/A0 kalit kelishuv protokoli',
+    desc: 'Statik va vaqtinchalik kalitlar, K = g^(ay+bx), yashirin autentifikatsiya, MITM va PFS tahlili.',
+    icon: '<svg viewBox="0 0 48 48"><path d="M24 5l14 6v10c0 10-6 16-14 21-8-5-14-11-14-21V11z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="24" r="3.4" fill="currentColor"/><circle cx="30" cy="24" r="3.4" fill="currentColor"/><path d="M21 24h6" stroke="currentColor" stroke-width="2.6"/></svg>'
+  },
+  ns: {
+    title: 'Needham–Schroeder', href: 'needham-schroeder/', full: 'Needham–Schroeder autentifikatsiya protokollari',
+    desc: 'KDC va ochiq kalitli variantlar, Denning–Sacco replay va Lowe hujumlari, vaqt tamg‘asi va NSL himoyasi.',
+    icon: '<svg viewBox="0 0 48 48"><path d="M10 36V12l28 24V12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="12" r="3.4" fill="currentColor"/><circle cx="38" cy="36" r="3.4" fill="currentColor"/></svg>'
+   },
+  kalit: {
+    title: 'Kalit bardoshliligi', href: 'kalit-bardoshliligi/', full: 'Kriptografik kalitlarning bardoshliligini baholash',
+    desc: 'Kalitlar fazosi, entropiya, parol, brute-force vaqti, AES/RSA/ECC bit-security, Mosca tengsizligi va 9 qadamli kompleks baholash.',
+    icon: '<svg viewBox="0 0 48 48"><circle cx="17" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="24" r="3" fill="currentColor"/><path d="M26 24h17M37 24v7M43 24v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
   }
 };
 

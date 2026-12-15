@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffie–Hellman — protokol laboratoriyasi</title>
+<meta name="description" content="Diffie–Hellman kalit almashish protokoli: Python kodi bilan qadamma-qadam, Eve va Mallory hujumlari.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c98a00'/%3E%3Ccircle cx='9' cy='16' r='4' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='23' cy='16' r='4' fill='none' stroke='white' stroke-width='2.5'/%3E%3Cpath d='M13 16h6' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../protokol/lab.css">
+<style>
+:root{--bg:#f6f1e7;--panel:#fffdf7;--panel2:#f3ecdd;--ink:#22190b;--muted:#75674f;--line:#e6dac3;--acc:#c98a00;--acc2:#8a5a00;--code:#1b160d;--codeacc:#ffcc4d}
+body{background:radial-gradient(900px 420px at 100% -10%,#ffd77a40,transparent),var(--bg)}
+</style>
+</head>
+<body>
+<div id="lab"></div>
+<script type="module">
+import { startLab } from '../protokol/lab.js';
+import { compute, randKey, RFC3526 } from './model.js';
+startLab({
+  title: 'Diffie–Hellman',
+  subtitle: 'Kalit almashish protokoli · Python’da amalga oshirish · Eve va Mallory hujumlari',
+  icon: '<svg viewBox="0 0 48 48"><circle cx="10" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="38" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M16 19h16M28 15l4 4-4 4M32 29H16M20 25l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+  pyFile: 'dh.py',
+  scenarios: [
+    { id: 'normal', label: 'Kalit almashish', hint: 'Oddiy DH: A va B almashinadi, umumiy K hisoblanadi' },
+    { id: 'eve', label: 'Eve: passiv tinglovchi', hint: 'Eve diskret logarifmni (BSGS) topishga urinadi' },
+    { id: 'mitm', label: 'Mallory: MITM hujumi', hint: 'O‘rtadagi odam ochiq kalitlarni almashtiradi' }
+  ],
+  presets: [
+    { label: 'p = 23, g = 5 (topshiriqdagi)', values: { p: '23', g: '5', a: '6', b: '15', m: '9' } },
+    { label: 'p = 2027, g = 2 (xavfsiz tub)', values: { p: '2027', g: '2', a: '777', b: '1500', m: '404' } },
+    { label: 'p = 10⁹ + 7, g = 5', values: { p: '1000000007', g: '5', a: '123456789', b: '987654321', m: '55555' } },
+    { label: 'RFC 3526: 2048 bit, g = 2', values: { p: String(RFC3526), g: '2', a: '1234567890123456789012345678901234567890', b: '9876543210987654321098765432109876543210', m: '31415926535897932384626433832795028841' } }
+  ],
+  params: [
+    { id: 'p', label: 'p (tub)', def: '23', w: 150 },
+    { id: 'g', label: 'g', def: '5', w: 60 },
+    { id: 'a', label: 'Alice: a', def: '6', w: 120, rand: v => randKey(v.p) },
+    { id: 'b', label: 'Bob: b', def: '15', w: 120, rand: v => randKey(v.p) },
+    { id: 'm', label: 'Mallory: m', def: '9', w: 120, scen: ['mitm'], rand: v => randKey(v.p) }
+  ],
+  compute
+});
+</script>
+</body>
+</html>

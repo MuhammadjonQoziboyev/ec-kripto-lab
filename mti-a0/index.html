@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTI/A0 — protokol laboratoriyasi</title>
+<meta name="description" content="MTI/A0 kalit kelishuv protokoli: yashirin autentifikatsiya, MITM hujumining muvaffaqiyatsizligi va PFS yo'qligi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233f51b5'/%3E%3Cpath d='M16 6l9 4v6c0 6-4 9-9 11-5-2-9-5-9-11v-6z' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../protokol/lab.css">
+<style>
+:root{--bg:#0e1124;--panel:#151933;--panel2:#1c2142;--ink:#e7e9ff;--muted:#9ca2cc;--line:#2b3163;--acc:#6d7dff;--acc2:#ffd166;--code:#0a0c1b;--codeacc:#ffd166;--good:#34d399;--bad:#ff6b6b}
+body{background:radial-gradient(900px 480px at 85% -10%,#3f51b555,transparent),radial-gradient(700px 400px at 0 110%,#ffd16614,transparent),var(--bg)}
+.ico{background:linear-gradient(135deg,#3f51b5,#6d7dff)}
+</style>
+</head>
+<body>
+<div id="lab"></div>
+<script type="module">
+import { startLab } from '../protokol/lab.js';
+import { compute, randKey } from './model.js';
+const r = v => randKey(v.p);
+startLab({
+  title: 'MTI/A0',
+  subtitle: 'Matsumoto–Takashima–Imai kalit kelishuvi · yashirin autentifikatsiya · K = g^(ay+bx)',
+  icon: '<svg viewBox="0 0 48 48"><path d="M24 5l14 6v10c0 10-6 16-14 21-8-5-14-11-14-21V11z" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="18" cy="24" r="3.4" fill="currentColor"/><circle cx="30" cy="24" r="3.4" fill="currentColor"/><path d="M21 24h6" stroke="currentColor" stroke-width="2.6"/></svg>',
+  pyFile: 'mti_a0.py',
+  scenarios: [
+    { id: 'normal', label: 'Protokol', hint: 'Statik + vaqtinchalik kalitlar, K = g^(ay+bx)' },
+    { id: 'mitm', label: 'Mallory: MITM urinishi', hint: 'DH dagi hujum MTI/A0 da ishlamaydi' },
+    { id: 'leak', label: 'Statik kalit oshkor bo‘lsa', hint: 'Bitta kalit oshkor: xavfsiz; ikkalasi: eski seans ochiladi' }
+  ],
+  presets: [
+    { label: 'p = 23, g = 5', values: { p: '23', g: '5', a: '6', b: '15', x: '3', y: '7', u: '9', v: '13' } },
+    { label: 'p = 2027, g = 2', values: { p: '2027', g: '2', a: '1111', b: '222', x: '1234', y: '765', u: '404', v: '1999' } },
+    { label: 'p = 10⁹ + 7, g = 5', values: { p: '1000000007', g: '5', a: '271828182', b: '314159265', x: '161803398', y: '141421356', u: '577215664', v: '693147180' } }
+  ],
+  params: [
+    { id: 'p', label: 'p (tub)', def: '23', w: 110 },
+    { id: 'g', label: 'g', def: '5', w: 54 },
+    { id: 'a', label: 'Alice: a (statik)', def: '6', w: 96, rand: r },
+    { id: 'b', label: 'Bob: b (statik)', def: '15', w: 96, rand: r },
+    { id: 'x', label: 'Alice: x (seans)', def: '3', w: 96, rand: r },
+    { id: 'y', label: 'Bob: y (seans)', def: '7', w: 96, rand: r },
+    { id: 'u', label: 'Mallory: u', def: '9', w: 84, scen: ['mitm'], rand: r },
+    { id: 'v', label: 'Mallory: v', def: '13', w: 84, scen: ['mitm'], rand: r }
+  ],
+  compute
+});
+</script>
+</body>
+</html>
